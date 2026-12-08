@@ -1,0 +1,17 @@
+{
+  "name": "iremetal-msds",
+  "version": "1.0.0",
+  "private": true,
+  "description": "이레금속 MSDS(물질안전보건자료) 열람 사이트 — GitHub Pages용 정적 웹사이트",
+  "scripts": {
+    "start": "npx --yes http-server@14 . -p 8080 -c-1",
+    "check": "node tools/check-data.js",
+    "backup": "node tools/backup.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "x-runtime-dependencies": {
+    "qrcode-generator": "2.0.4 (MIT, vendor/qrcode-generator.js에 포함 — npm 설치 불필요)",
+    "Google Fonts": "IBM Plex Sans KR / IBM Plex Mono (인터넷 연결 시 사용, 없으면 맑은 고딕 등 기본 글꼴)"
+  }
+}

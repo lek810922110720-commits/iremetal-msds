@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MSDS 이레금속</title>
+<meta name="description" content="이레금속에서 사용하는 화학제품의 물질안전보건자료(MSDS)">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='7' width='18' height='18' rx='2' transform='rotate(45 16 16)' fill='none' stroke='%23C21F2C' stroke-width='3.5'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 현장 비치용 목록 — 상단 요약·검색, 아래 제품 카드가 한 줄씩 쌓이는 단일 컬럼(넓은 화면은 2열) */
+:root {
+  --bg: #F3F5F7;
+  --surface: #FFFFFF;
+  --line: #D5DBE1;
+  --fg: #17202A;
+  --muted: #55606C;
+  --danger: #C21F2C;
+  --danger-bg: #FBE7E8;
+  --warn: #8A5A00;
+  --warn-bg: #FFF1CC;
+  --none: #4B5763;
+  --none-bg: #E6EAEE;
+  --accent: #1F4E79;
+  --focus: #2F7BD0;
+  --ok: #1E6B3A;
+  --ok-bg: #E2F2E7;
+  --font-body: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161C; --surface: #1A2129; --line: #303A45; --fg: #E8EDF2; --muted: #A3AEBA;
+    --danger: #FF7A82; --danger-bg: #3A1A1E; --warn: #F2C35B; --warn-bg: #3A2E12;
+    --none: #B7C1CC; --none-bg: #27303A; --accent: #8DB8E6; --focus: #8DB8E6; --ok: #7FD39B; --ok-bg: #173323;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161C; --surface: #1A2129; --line: #303A45; --fg: #E8EDF2; --muted: #A3AEBA;
+  --danger: #FF7A82; --danger-bg: #3A1A1E; --warn: #F2C35B; --warn-bg: #3A2E12;
+  --none: #B7C1CC; --none-bg: #27303A; --accent: #8DB8E6; --focus: #8DB8E6; --ok: #7FD39B; --ok-bg: #173323;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 24px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.diamond { width: 34px; height: 34px; border: 4px solid var(--danger); transform: rotate(45deg); border-radius: 4px; flex: none; margin: 4px; }
+h1 { font-size: 30px; line-height: 1.25; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; font-size: 16px; }
+
+.summary { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 15px; background: var(--surface); border: 1px solid var(--line); }
+.chip b { font-family: var(--font-mono); font-size: 16px; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.search { flex: 1 1 280px; min-width: 0; }
+.search input { width: 100%; font: inherit; font-size: 18px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); }
+.search input:focus { outline: none; border-color: var(--focus); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: inherit; font-size: 16px; font-weight: 700; padding: 10px 16px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; scroll-margin-top: 16px; }
+.card.hit { box-shadow: 0 0 0 3px var(--focus); }
+.card-top { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.name { font-size: 21px; font-weight: 700; line-height: 1.35; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.models { font-size: 14px; color: var(--muted); margin: 4px 0 0; overflow-wrap: anywhere; }
+.signal { flex: none; padding: 4px 12px; border-radius: 8px; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.signal.danger { background: var(--danger-bg); color: var(--danger); }
+.signal.warn { background: var(--warn-bg); color: var(--warn); }
+.signal.none { background: var(--none-bg); color: var(--none); }
+
+dl { display: grid; grid-template-columns: 7.2em 1fr; gap: 6px 12px; margin: 0; font-size: 16px; }
+dt { color: var(--muted); }
+dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.phone { font-family: var(--font-mono); font-weight: 500; user-select: all; }
+.stale { display: inline-block; margin-left: 6px; font-size: 13px; font-weight: 700; color: var(--warn); background: var(--warn-bg); padding: 1px 8px; border-radius: 6px; }
+
+.fresh { display: inline-block; margin-left: 6px; font-size: 13px; font-weight: 700; color: var(--ok); background: var(--ok-bg); padding: 1px 8px; border-radius: 6px; }
+.history { border-top: 1px dashed var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.history-title { margin: 0; font-size: 14px; color: var(--muted); font-weight: 700; }
+.history ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.history li { display: flex; gap: 10px; flex-wrap: wrap; font-size: 15px; }
+.history a { color: var(--accent); font-weight: 500; }
+.history span { color: var(--muted); }
+.hazards { list-style: none; margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--bg); display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+.hazards li { display: flex; gap: 10px; }
+.hazards .code { font-family: var(--font-mono); font-weight: 500; color: var(--danger); flex: none; }
+.hazards .plain { color: var(--muted); }
+
+.open { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 18px; padding: 13px 16px; border-radius: 10px; background: var(--accent); color: var(--surface); margin-top: auto; }
+.open span { font-weight: 500; font-size: 15px; opacity: .85; }
+
+.stale-box { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--warn); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.stale-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.stale-head h2 { margin: 0; font-size: 22px; }
+.stale-head span { color: var(--warn); font-weight: 700; }
+.stale-note { margin: 0; color: var(--muted); font-size: 15px; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 14px; white-space: nowrap; }
+td a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.age { font-weight: 700; color: var(--warn); white-space: nowrap; }
+.groups { display: flex; flex-direction: column; gap: 32px; }
+.group { display: flex; flex-direction: column; gap: 14px; }
+.group-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--fg); padding-bottom: 8px; }
+.group-head h2 { margin: 0; font-size: 24px; }
+.group-head span { color: var(--muted); font-size: 15px; }
+.viewer { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; flex-direction: column; }
+.viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border-bottom: 1px solid var(--line);
+  padding-top: max(10px, env(safe-area-inset-top, 0px)); padding-bottom: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.viewer-head { min-width: 0; }
+.viewer-kicker { margin: 0; font-size: 13px; color: var(--muted); }
+.viewer-bar h2 { margin: 0; font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
+.viewer-close { flex: none; font: inherit; font-size: 17px; font-weight: 700; padding: 10px 18px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.viewer-pages { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding-block: 14px max(24px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+.viewer-pages figure { margin: 0; width: 100%; max-width: 900px; display: flex; flex-direction: column; gap: 4px; }
+.viewer-pages img { width: 100%; height: auto; display: block; background: #FFFFFF; border: 1px solid var(--line); border-radius: 4px; }
+.viewer-pages figcaption { font-size: 13px; color: var(--muted); text-align: center; }
+body.locked { overflow: hidden; }
+.edu { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.edu h2 { margin: 0; font-size: 22px; line-height: 1.35; }
+.edu h2 small { display: block; font-size: 17px; font-weight: 500; color: var(--muted); }
+.edu p { margin: 0; color: var(--muted); font-size: 15px; }
+.edu-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; }
+.edu-btns a { display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; font-size: 18px; padding: 12px 16px; border-radius: 10px; background: var(--accent); color: var(--surface); text-align: center; }
+.edu-btns a span { font-weight: 500; font-size: 14px; opacity: .85; }
+.edu-src { font-size: 13px !important; }
+.easy { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--ok); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.easy h2 { margin: 0; font-size: 22px; line-height: 1.35; }
+.easy-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.easy-tabs button { font: inherit; font-size: 16px; font-weight: 700; padding: 8px 16px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.easy-tabs button[aria-pressed="true"] { border-color: var(--ok); color: var(--ok); }
+.easy-list { display: flex; flex-direction: column; gap: 8px; }
+.easy details { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.easy summary { cursor: pointer; padding: 12px 14px; font-weight: 700; font-size: 17px; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+.easy summary::-webkit-details-marker { display: none; }
+.easy summary b { flex: none; display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: var(--surface); align-items: center; justify-content: center; font-size: 14px; }
+.easy details[open] summary { border-bottom: 1px dashed var(--line); }
+.easy .body { padding: 10px 16px 14px; font-size: 16px; }
+.easy .body p { margin: 0 0 6px; }
+.easy .body ul { margin: 0; padding-left: 20px; }
+.easy .body li { margin: 3px 0; }
+.easy .note { color: var(--muted); font-size: 14px; }
+.easy-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.easy-foot p { margin: 0; color: var(--muted); font-size: 13px; }
+.easy-foot a { text-decoration: none; font-weight: 700; padding: 9px 14px; border-radius: 10px; background: var(--ok); color: var(--surface); font-size: 15px; }
+.empty { padding: 28px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; }
+footer { color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 520px) {
+  h1 { font-size: 25px; }
+  dl { grid-template-columns: 6.2em 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* GitHub 독립판 추가: 뷰어 PDF 받기 · 푸터 QR 링크 */
+.viewer-actions { display: flex; gap: 8px; flex: none; }
+.viewer-pdf { display: inline-flex; align-items: center; font-size: 15px; font-weight: 700; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--accent); text-decoration: none; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+.footer-links a { color: var(--accent); font-weight: 700; }
+.data-error { padding: 20px; border: 2px solid var(--danger); border-radius: 14px; background: var(--danger-bg); color: var(--danger); font-weight: 700; }
+@media print { .viewer, .tools, #depts, .easy-tabs { display: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="diamond" aria-hidden="true"></div><h1>MSDS 이레금속</h1></div>
+    <p class="sub">이레금속에서 사용하는 화학제품의 물질안전보건자료(MSDS)입니다. ‘원본 MSDS 보기’를 누르면 공급사가 작성한 원본 MSDS가 이 화면 안에서 그대로 보입니다.</p>
+  </header>
+
+  <div class="summary" id="summary"></div>
+
+  <section class="edu" aria-labelledby="edu-title">
+    <h2 id="edu-title">MSDS 경고표지 이해하기 <small>理解MSDS警告标识，预防工伤事故</small></h2>
+    <p>그림문자·신호어·H코드·P코드를 읽는 법을 정리한 교육자료입니다. 언어를 골라 보세요.<br>本资料说明如何阅读图形符号、信号词、H码和P码。请选择语言。</p>
+    <div class="edu-btns">
+      <a href="#view-edu-ko">한국어로 보기 <span>27쪽</span></a>
+      <a href="#view-edu-zh">中文版 查看 <span>27页</span></a>
+    </div>
+    <p class="edu-src">출처: 고용노동부·한국산업안전보건공단 「MSDS의 경고표지를 이해하고 산업재해를 예방해요!」 · 원본의 오타(H315·H411 문구, P261, P501 등)를 이레금속에서 바로잡은 수정본입니다.</p>
+  </section>
+
+  <section class="stale-box" aria-labelledby="stale-title">
+    <div class="stale-head">
+      <h2 id="stale-title">최신본 확인 필요</h2>
+      <span id="stale-count"></span>
+    </div>
+    <p class="stale-note">최종 개정일로부터 3년이 지났거나 개정일을 알 수 없는 MSDS입니다. 공급사에 최신본이 있는지 문의하세요.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>제품명</th><th>부서</th><th>공급사</th><th>문의 전화</th><th>최종 개정</th><th>경과</th></tr></thead>
+        <tbody id="stale-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="easy" aria-labelledby="easy-title">
+    <h2 id="easy-title"><span class="ez-ko">알기 쉬운 MSDS — 직원이 꼭 알아둘 7가지</span><span class="ez-zh" hidden>简明MSDS — 员工必须了解的7件事</span></h2>
+    <div class="easy-tabs" role="group" aria-label="언어 선택">
+      <button type="button" data-ez="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-ez="zh" aria-pressed="false">中文</button>
+    </div>
+
+    <div class="easy-list ez-ko">
+      <details><summary><b>1</b>MSDS는 무엇인가요?</summary><div class="body">
+        <p>화학제품의 <strong>설명서</strong>예요. 유해성·위험성, 응급조치 요령, 취급 방법 등 16가지 항목으로 되어 있어요.</p>
+        <p>내가 쓰는 제품에 어떤 위험이 있는지 알 권리가 있어요. 아래 제품 카드의 ‘원본 MSDS 보기’로 언제든 확인할 수 있어요.</p>
+        <p class="note">2021년 1월부터는 유해성·위험성이 있는 물질만 MSDS를 작성해요.</p>
+      </div></details>
+      <details><summary><b>2</b>MSDS가 꼭 있어야 하는 제품</summary><div class="body"><ul>
+        <li><strong>용접봉</strong> — 딱딱한 완제품이지만 용접할 때 힄에 노출돼서 MSDS 대상이에요.</li>
+        <li><strong>지게차·발전기에 넣는 경유</strong> — 생활용이 아니라 업무용 연료라 대상이에요.</li>
+        <li><strong>공업용 제품</strong> — 연삭유, 윤활유, 주물용 부자재처럼 산업용으로 파는 화학제품이에요.</li>
+      </ul></div></details>
+      <details><summary><b>3</b>MSDS가 없어도 되는 제품</summary><div class="body"><ul>
+        <li><strong>마트에서 파는 생활용품</strong> — 락스, WD-40, 살충제, 락카 스프레이 등. 회사에서 써도 마찬가지예요.</li>
+        <li><strong>순수한 물·증류수</strong> — 유해성 분류기준에 해당하는 근거가 없어요.</li>
+      </ul><p class="note">MSDS가 없는 제품이라도 작업환경측정·특수건강진단 같은 다른 의무는 그대로예요.</p></div></details>
+      <details><summary><b>4</b>섞거나 물에 타서 쓸 때</summary><div class="body">
+        <p>받은 제품을 회사 안에서 섞거나 물에 희석해 쓰면(예: 연삭유를 물에 타서 사용) 그 혼합액의 MSDS를 새로 만들 필요는 없어요.</p>
+        <p>대신 <strong>원액의 MSDS와 경고표지</strong>를 기준으로 관리해요.</p>
+        <p class="note">다른 회사에 넘겨주거나, 화학 반응으로 성질이 바뀌면 새 MSDS가 필요해요.</p>
+      </div></details>
+      <details><summary><b>5</b>경고표지 보는 법</summary><div class="body"><ul>
+        <li>경고표지에는 <strong>명칭, 그림문자, 신호어, 유해·위험 문구, 예방조치 문구, 공급자 정보</strong> 6가지가 들어가요. 한글로 쓰는 것이 원칙이에요.</li>
+        <li>100g·100ml 이하 작은 용기는 명칭, 그림문자, 신호어, 공급자 정보만 있어도 돼요.</li>
+        <li>회사 안에서 쓰려고 <strong>옮겨 담은 용기</strong>는 ‘위험’ 또는 ‘경고’만 써도 돼요. 단, 보관 장소에 경고표지나 MSDS를 붙여야 해요.</li>
+        <li>그림문자가 없는 제품은 ‘해당없음’으로 표시할 수 있어요.</li>
+        <li>고압가스 용기처럼 다른 법에 따른 표시가 있으면 별도 경고표지를 생략할 수 있어요.</li>
+      </ul><p class="note">그림문자·H코드·P코드의 뜻은 위 ‘MSDS 경고표지 이해하기’ 자료에 자세히 나와 있어요.</p></div></details>
+      <details><summary><b>6</b>작업공정별 관리요령</summary><div class="body">
+        <p>MSDS와 별도로, 작업공정마다 <strong>제품명, 유해성·위험성, 취급 주의사항, 보호구, 응급조치</strong>를 정리한 ‘관리요령’을 게시하도록 되어 있어요.</p>
+        <p>MSDS를 붙여 두는 것으로 관리요령을 대신할 수는 없어요.</p>
+      </div></details>
+      <details><summary><b>7</b>MSDS가 바뀌는 경우</summary><div class="body">
+        <p>제품명, 성분·함유량, 유해성·위험성이 바뀌면 공급사가 새 MSDS를 내요. 응급조치 등 다른 항목만 바뀌어도 새 판을 사용자에게 주도록 권고해요.</p>
+        <p>이 사이트는 새 판을 받으면 바로 최신본으로 바꾸고, 예전 판은 ‘이전 자료’에 보관해요.</p>
+      </div></details>
+    </div>
+
+    <div class="easy-list ez-zh" hidden>
+      <details><summary><b>1</b>什么是MSDS？</summary><div class="body">
+        <p>MSDS是化学产品的<strong>说明书</strong>，由危害性·危险性、急救措施、操作方法等16个项目组成。</p>
+        <p>您有权了解自己使用的产品有哪些危险。可以随时点击下面产品卡片上的“원본 MSDS 보기”（查看MSDS原件）。</p>
+        <p class="note">自2021年1月起，只有具有危害性·危险性的物质才需要编写MSDS。</p>
+      </div></details>
+      <details><summary><b>2</b>必须有MSDS的产品</summary><div class="body"><ul>
+        <li><strong>焊条</strong> — 虽然是固体成品，但焊接时会接触焊接烟尘，所以需要MSDS。</li>
+        <li><strong>叉车·发电机用的柴油</strong> — 属于工作用燃料，不是生活用品。</li>
+        <li><strong>工业用产品</strong> — 磨削液、润滑油、铸造用辅料等工业用化学产品。</li>
+      </ul></div></details>
+      <details><summary><b>3</b>不需要MSDS的产品</summary><div class="body"><ul>
+        <li><strong>超市出售的生活用品</strong> — 漂白水、WD-40、杀虫剂、喷漆等。在公司里使用也一样。</li>
+        <li><strong>纯水·蒸馏水</strong> — 没有符合危害分类标准的依据。</li>
+      </ul><p class="note">即使没有MSDS，作业环境测定、特殊健康检查等其他义务仍然不变。</p></div></details>
+      <details><summary><b>4</b>混合或加水稀释使用时</summary><div class="body">
+        <p>在公司内把收到的产品混合或加水稀释使用时（例如磨削液加水使用），不需要为混合液另做MSDS。</p>
+        <p>按照<strong>原液的MSDS和警告标识</strong>进行管理。</p>
+        <p class="note">如果转交给其他公司，或因化学反应使性质改变，则需要新的MSDS。</p>
+      </div></details>
+      <details><summary><b>5</b>如何看警告标识</summary><div class="body"><ul>
+        <li>警告标识包括<strong>名称、图形符号、信号词、危害/危险语句、防护措施语句、供应商信息</strong>6项。原则上用韩文书写。</li>
+        <li>100g·100ml以下的小容器，可以只标名称、图形符号、信号词和供应商信息。</li>
+        <li>为在公司内使用而<strong>分装的容器</strong>，可以只写“危险”或“警告”，但保管场所必须张贴警告标识或MSDS。</li>
+        <li>没有图形符号的产品，可以标注“不适用”。</li>
+        <li>高压气瓶等已按其他法律标示的，可以不另贴警告标识。</li>
+      </ul><p class="note">图形符号、H码、P码的含义，请参考上面的“理解MSDS警告标识”资料。</p></div></details>
+      <details><summary><b>6</b>作业工序管理要领</summary><div class="body">
+        <p>除MSDS外，每个作业工序还应张贴整理了<strong>产品名称、危害性·危险性、操作注意事项、防护用品、急救措施</strong>的“管理要领”。</p>
+        <p>不能用张贴MSDS来代替管理要领。</p>
+      </div></details>
+      <details><summary><b>7</b>MSDS什么时候会更新</summary><div class="body">
+        <p>产品名称、成分·含量、危害性·危险性发生变化时，供应商会提供新的MSDS。只有急救措施等其他项目变化时，也建议把新版提供给使用者。</p>
+        <p>本网站收到新版后会马上更换为最新版，旧版保存在“이전 자료”（旧资料）中。</p>
+      </div></details>
+    </div>
+
+    <div class="easy-foot">
+      <p><span class="ez-ko">출처: 산업안전보건연구원 「알기쉬운 MSDS」(2023.11)에서 직원에게 필요한 내용만 골라 정리했습니다.</span><span class="ez-zh" hidden>来源：韩国产业安全保健研究院《简明MSDS》(2023.11)，只整理了员工需要的内容。</span></p>
+      <a href="#view-easy-ko"><span class="ez-ko">원본 보기 (한국어 46쪽)</span><span class="ez-zh" hidden>查看原文（韩文，46页）</span></a>
+    </div>
+  </section>
+
+  <div class="tools">
+    <label class="search" for="q"><input id="q" type="search" placeholder="제품명, 공급사, 유해문구로 찾기" autocomplete="off" aria-label="MSDS 검색"></label>
+    <div class="filters" role="group" aria-label="신호어로 거르기" id="signals">
+      <button type="button" data-f="all" aria-pressed="true">전체</button>
+      <button type="button" data-f="위험" aria-pressed="false">위험</button>
+      <button type="button" data-f="경고" aria-pressed="false">경고</button>
+      <button type="button" data-f="none" aria-pressed="false">표시 없음</button>
+    </div>
+  </div>
+
+  <div class="filters" role="group" aria-label="부서로 거르기" id="depts">
+      <button type="button" data-d="all" aria-pressed="true">모든 부서</button>
+      <button type="button" data-d="주물부" aria-pressed="false">주물부</button>
+      <button type="button" data-d="가공부" aria-pressed="false">가공부</button>
+  </div>
+
+  <div id="list" class="groups"></div>
+
+  <footer>
+    <div>카드의 내용은 각 원본 MSDS의 1항(제품·회사 정보), 2항(유해·위험성), 16항(작성·개정일)을 그대로 옮긴 것입니다. 정확한 내용은 원본을 확인하세요.</div>
+    <div>새 MSDS로 바꾼 제품은 카드 아래 ‘이전 자료’에 예전 판을 날짜와 함께 보관합니다.</div>
+    <div>‘3년 경과’ 표시는 최종 개정일로부터 3년이 지난 자료입니다. 공급사에 최신본이 있는지 확인하세요.</div>
+    <div>자료 갱신일: <span id="data-updated"></span></div>
+    <div class="footer-links"><a href="qr.html">QR코드 만들기·인쇄 (관리자용)</a></div>
+  </footer>
+</div>
+
+<div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <div class="viewer-head">
+      <p class="viewer-kicker" id="viewer-kicker"></p>
+      <h2 id="viewer-title"></h2>
+    </div>
+    <div class="viewer-actions">
+      <a id="viewer-pdf" class="viewer-pdf" href="#" download>PDF 받기</a>
+      <button type="button" id="viewer-close" class="viewer-close">닫기</button>
+    </div>
+  </div>
+  <div class="viewer-pages" id="viewer-pages"></div>
+
+<script src="data/msds-data.js"></script>
+<script>
+/* ===== 자료 불러오기 (data/msds-data.js) ===== */
+var DATA = window.MSDS_DATA || null;
+var ITEMS = (DATA && DATA.items) || [];
+var EDU = (DATA && DATA.edu) || [];
+if (!DATA) {
+  document.getElementById("list").innerHTML = '<div class="data-error">자료 파일(data/msds-data.js)을 불러오지 못했습니다. 파일 위치와 이름을 확인하세요.</div>';
+}
+document.getElementById("data-updated").textContent = (DATA && DATA.updated) || "-";
+
+var state = { q: "", f: "all", d: "all" };
+var DEPTS = ["주물부", "가공부"];
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function signalClass(s) { return s === "위험" ? "danger" : (s === "경고" ? "warn" : "none"); }
+function signalLabel(s) { return (s === "위험" || s === "경고") ? s : "신호어 " + s; }
+function isStale(d) {
+  if (!d) return false;
+  var t = new Date(d + "T00:00:00");
+  var limit = new Date();
+  limit.setFullYear(limit.getFullYear() - 3);
+  return t < limit;
+}
+function matches(it) {
+  if (state.d !== "all" && it.dept !== state.d) return false;
+  if (state.f === "위험" || state.f === "경고") { if (it.signal !== state.f) return false; }
+  else if (state.f === "none") { if (it.signal === "위험" || it.signal === "경고") return false; }
+  if (!state.q) return true;
+  var hay = [it.name, it.models || "", it.use, it.company, it.signal].concat(it.hazards.map(function (h) { return h[0] + " " + h[1]; })).join(" ").toLowerCase();
+  return hay.indexOf(state.q.toLowerCase()) !== -1;
+}
+function historyHtml(it) {
+  if (!it.history || !it.history.length) return "";
+  return '<div class="history"><p class="history-title">이전 자료 (보관용)</p><ul>' + it.history.map(function (h, i) {
+    return '<li><a href="#view-' + it.id + '--old' + i + '">' + esc(h.label) + " · " + esc(h.date) + "</a><span>" + h.pages + "쪽</span></li>";
+  }).join("") + "</ul></div>";
+}
+function cardHtml(it) {
+  var hz;
+  if (it.hazards.length) {
+    hz = '<ul class="hazards" aria-label="유해·위험문구">' + it.hazards.map(function (h) {
+      return "<li>" + (h[0] ? '<span class="code">' + esc(h[0]) + "</span>" : "") + "<span>" + esc(h[1]) + "</span></li>";
+    }).join("") + "</ul>";
+  } else {
+    hz = '<ul class="hazards"><li class="plain">유해·위험문구: ' + esc(it.signal) + "</li></ul>";
+  }
+  return '<article class="card" id="' + it.id + '">' +
+    '<div class="card-top"><div style="min-width:0"><h3 class="name">' + esc(it.name) + "</h3>" +
+    (it.models ? '<p class="models">' + esc(it.models) + "</p>" : "") + "</div>" +
+    '<span class="signal ' + signalClass(it.signal) + '">' + esc(signalLabel(it.signal)) + "</span></div>" +
+    "<dl>" +
+    "<dt>공급사</dt><dd>" + esc(it.company) + "</dd>" +
+    '<dt>MSDS 번호</dt><dd class="mono">' + esc(it.msdsNo || "기재 없음") + "</dd>" +
+    '<dt>긴급전화</dt><dd class="phone">' + esc(it.phone) + "</dd>" +
+    "<dt>용도</dt><dd>" + esc(it.use) + "</dd>" +
+    '<dt>최종 개정</dt><dd><span class="mono">' + esc(it.revisedText) + "</span>" + (isStale(it.revised) ? '<span class="stale">3년 경과</span>' : "") + (it.updatedOn ? '<span class="fresh">' + esc(it.updatedOn) + " 최신본 교체</span>" : "") + "</dd>" +
+    "</dl>" + hz +
+    '<a class="open" href="#view-' + it.id + '">원본 MSDS 보기 <span>' + it.pages + "쪽</span></a>" +
+    historyHtml(it) +
+    "</article>";
+}
+function render() {
+  var list = document.getElementById("list");
+  var html = "";
+  DEPTS.forEach(function (dp) {
+    if (state.d !== "all" && state.d !== dp) return;
+    var rows = ITEMS.filter(function (it) { return it.dept === dp && matches(it); });
+    rows.sort(function (a, b) { return a.name.localeCompare(b.name, "ko"); });
+    if (!rows.length) return;
+    html += '<section class="group"><div class="group-head"><h2>' + dp + "</h2><span>" + rows.length + "종 · 제품명 순</span></div>" +
+      '<div class="list">' + rows.map(cardHtml).join("") + "</div></section>";
+  });
+  list.innerHTML = html || '<div class="empty">찾는 제품이 없습니다. 검색어를 지우거나 ‘전체’를 눌러 보세요.</div>';
+  highlightHash();
+}
+function elapsed(d) {
+  if (!d) return "알 수 없음";
+  var a = new Date(d + "T00:00:00"), b = new Date();
+  var m = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+  if (b.getDate() < a.getDate()) m--;
+  var y = Math.floor(m / 12), r = m % 12;
+  return y + "년" + (r ? " " + r + "개월" : "");
+}
+function renderStale() {
+  var rows = ITEMS.filter(function (it) { return !it.revised || isStale(it.revised); });
+  rows.sort(function (a, b) {
+    if (!a.revised) return -1; if (!b.revised) return 1;
+    return a.revised < b.revised ? -1 : 1;
+  });
+  document.getElementById("stale-count").textContent = rows.length + "종";
+  document.getElementById("stale-rows").innerHTML = rows.map(function (it) {
+    return "<tr><td><a href=\"#" + it.id + "\">" + esc(it.name) + "</a></td>" +
+      "<td>" + esc(it.dept) + "</td>" +
+      "<td>" + esc(it.company) + "</td>" +
+      '<td class="num">' + esc(it.phone) + "</td>" +
+      '<td class="num">' + esc(it.revised ? it.revised : "원본 표기 불명확") + "</td>" +
+      '<td class="age">' + elapsed(it.revised) + "</td></tr>";
+  }).join("");
+}
+function renderSummary() {
+  var n = { d: 0, w: 0, o: 0, s: 0 };
+  ITEMS.forEach(function (it) {
+    if (it.signal === "위험") n.d++; else if (it.signal === "경고") n.w++; else n.o++;
+    if (isStale(it.revised) || !it.revised) n.s++;
+  });
+  document.getElementById("summary").innerHTML =
+    '<span class="chip">전체 <b>' + ITEMS.length + "</b>종</span>" +
+    '<span class="chip" style="color:var(--danger)">위험 <b>' + n.d + "</b></span>" +
+    '<span class="chip" style="color:var(--warn)">경고 <b>' + n.w + "</b></span>" +
+    '<span class="chip">표시 없음 <b>' + n.o + "</b></span>" +
+    '<span class="chip">최신본 확인 필요 <b>' + n.s + "</b></span>";
+}
+function dirOf(file) { return file.replace(/^pdf\//, "pages/").replace(/\.pdf$/, ""); }
+function pad(n) { return n < 10 ? "0" + n : String(n); }
+function findItem(id) { var all = ITEMS.concat(EDU); for (var i = 0; i < all.length; i++) { if (all[i].id === id) return all[i]; } return null; }
+function openViewer(it, ver) {
+  var src = ver ? ver : { file: it.file, pages: it.pages, label: "최신본 · " + it.revisedText };
+  var isEdu = it.id.indexOf("edu-") === 0 || it.id.indexOf("easy-") === 0;
+  document.getElementById("viewer-kicker").textContent = (ver ? "이전 자료 · " + ver.label + " · " + ver.date : (isEdu ? it.revisedText : "원본 MSDS · " + it.revisedText)) + " · " + src.pages + (it.id === "edu-zh" ? "页" : "쪽");
+  document.getElementById("viewer-close").textContent = it.id === "edu-zh" ? "关闭 닫기" : "닫기";
+  document.getElementById("viewer-title").textContent = it.name;
+  document.getElementById("viewer-pdf").setAttribute("href", src.file);
+  var dir = dirOf(src.file), html = "";
+  for (var n = 1; n <= src.pages; n++) {
+    html += '<figure><img src="' + dir + "/p" + pad(n) + '.jpg" alt="' + esc(it.name) + " 원본 MSDS " + n + '쪽" loading="' + (n <= 2 ? "eager" : "lazy") + '"><figcaption>' + n + " / " + src.pages + "쪽</figcaption></figure>";
+  }
+  var pages = document.getElementById("viewer-pages");
+  pages.innerHTML = html; pages.scrollTop = 0;
+  document.getElementById("viewer").hidden = false;
+  document.body.classList.add("locked");
+  document.getElementById("viewer-close").focus();
+}
+function closeViewer() {
+  document.getElementById("viewer").hidden = true;
+  document.getElementById("viewer-pages").innerHTML = "";
+  document.body.classList.remove("locked");
+}
+function highlightHash() {
+  var id = (location.hash || "").replace("#", "");
+  var prev = document.querySelectorAll(".card.hit");
+  for (var i = 0; i < prev.length; i++) prev[i].classList.remove("hit");
+  if (id.indexOf("view-") === 0) {
+    var key = id.slice(5), old = -1, m = key.match(/^(.*)--old(\d+)$/);
+    if (m) { key = m[1]; old = parseInt(m[2], 10); }
+    var it = findItem(key);
+    if (it) { openViewer(it, old >= 0 && it.history ? it.history[old] : null); return; }
+  }
+  if (!document.getElementById("viewer").hidden) closeViewer();
+  if (!id) return;
+  var el = document.getElementById(id);
+  if (el && el.classList.contains("card")) { el.classList.add("hit"); el.scrollIntoView(); }
+}
+document.getElementById("viewer-close").addEventListener("click", function () {
+  var cur = (location.hash || "").replace("#", "").replace(/^view-/, "").replace(/--old\d+$/, "");
+  closeViewer();
+  location.hash = cur;
+});
+document.addEventListener("keydown", function (e) {
+  if ((e.key === "Escape" || e.keyCode === 27) && !document.getElementById("viewer").hidden) document.getElementById("viewer-close").click();
+});
+
+document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
+function wire(groupId, attr, key) {
+  var bs = document.querySelectorAll("#" + groupId + " button");
+  for (var i = 0; i < bs.length; i++) {
+    bs[i].addEventListener("click", function () {
+      state[key] = this.getAttribute(attr);
+      for (var j = 0; j < bs.length; j++) bs[j].setAttribute("aria-pressed", bs[j] === this ? "true" : "false");
+      render();
+    });
+  }
+}
+wire("signals", "data-f", "f");
+(function () {
+  var bs = document.querySelectorAll(".easy-tabs button");
+  function setLang(l) {
+    var ko = document.querySelectorAll(".ez-ko"), zh = document.querySelectorAll(".ez-zh"), i;
+    for (i = 0; i < ko.length; i++) ko[i].hidden = l !== "ko";
+    for (i = 0; i < zh.length; i++) zh[i].hidden = l !== "zh";
+    for (i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-ez") === l ? "true" : "false");
+  }
+  for (var i = 0; i < bs.length; i++) bs[i].addEventListener("click", function () { setLang(this.getAttribute("data-ez")); });
+})();
+wire("depts", "data-d", "d");
+window.addEventListener("hashchange", highlightHash);
+renderSummary();
+renderStale();
+render();
+</script>
+</body>
+</html>

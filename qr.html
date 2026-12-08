@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>QR코드 만들기·인쇄 — MSDS 이레금속</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='7' width='18' height='18' rx='2' transform='rotate(45 16 16)' fill='none' stroke='%23C21F2C' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* index.html과 같은 색상·글꼴 체계 */
+:root {
+  --bg: #F3F5F7; --surface: #FFFFFF; --line: #D5DBE1; --fg: #17202A; --muted: #55606C;
+  --danger: #C21F2C; --danger-bg: #FBE7E8; --warn: #8A5A00; --warn-bg: #FFF1CC;
+  --accent: #1F4E79; --focus: #2F7BD0; --ok: #1E6B3A; --ok-bg: #E2F2E7;
+  --font-body: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding: 24px max(16px, env(safe-area-inset-left, 0px)) 56px max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; flex-direction: column; gap: 6px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.diamond { width: 30px; height: 30px; border: 4px solid var(--danger); transform: rotate(45deg); border-radius: 4px; flex: none; margin: 4px; }
+h1 { margin: 0; font-size: 26px; line-height: 1.3; }
+.sub { margin: 0; color: var(--muted); font-size: 15px; }
+.back { color: var(--accent); font-weight: 700; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.panel h2 { margin: 0; font-size: 18px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+label.field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 320px; min-width: 0; font-size: 14px; color: var(--muted); }
+input[type=url], select { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); width: 100%; }
+input[type=url]:focus, select:focus { outline: none; border-color: var(--focus); }
+button, .btn { font: inherit; font-size: 15px; font-weight: 700; padding: 10px 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.notice { padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+.notice.warn { background: var(--warn-bg); color: var(--warn); font-weight: 700; }
+.notice.ok { background: var(--ok-bg); color: var(--ok); }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.qr { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.qr.off { opacity: .45; }
+.qr-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.qr-name { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.qr-dept { font-size: 13px; color: var(--muted); }
+.qr canvas { width: 100%; max-width: 220px; height: auto; align-self: center; image-rendering: pixelated; }
+.qr-url { font-family: var(--font-mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; text-align: center; }
+.qr-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.qr-actions button, .qr-actions a { font-size: 13px; padding: 6px 10px; }
+.group-title { margin: 6px 0 0; font-size: 20px; border-bottom: 2px solid var(--fg); padding-bottom: 6px; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; padding: 0; }
+  .no-print, header, .panel, .qr-actions, .qr input, .group-title { display: none !important; }
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .qr { border: 1px solid #999; border-radius: 3mm; break-inside: avoid; page-break-inside: avoid; padding: 3mm; gap: 1.5mm; }
+  .qr-name { font-size: 11pt; }
+  .qr-dept { font-size: 8pt; }
+  .qr-url { font-size: 7pt; }
+  .qr canvas { width: 42mm; max-width: 42mm; }
+  .qr.off { display: none !important; }
+  body.print-one .qr { display: none !important; }
+  body.print-one .qr.print-this { display: flex !important; }
+  body.print-one .grid { grid-template-columns: 1fr; justify-items: center; }
+  body.print-one .qr.print-this { width: 90mm; }
+  .qr canvas { max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="diamond" aria-hidden="true"></div><h1>QR코드 만들기·인쇄</h1></div>
+    <p class="sub">MSDS 이레금속 사이트와 제품별 MSDS로 바로 가는 QR코드를 만듭니다. 제품 ID(#water 등)가 바뀌지 않는 한 한 번 인쇄한 QR은 계속 쓸 수 있습니다. <a class="back" href="./">← MSDS 목록으로</a></p>
+  </header>
+
+  <section class="panel no-print" aria-labelledby="set-title">
+    <h2 id="set-title">QR 주소 설정</h2>
+    <div class="row">
+      <label class="field">QR에 넣을 사이트 주소 (끝은 / 로)
+        <input id="base" type="url" inputmode="url" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field" style="flex:0 1 260px">QR을 찍으면
+        <select id="mode">
+          <option value="card">제품 카드로 이동 (#water)</option>
+          <option value="viewer">원본 MSDS 바로 열기 (#view-water)</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button type="button" class="primary" id="apply">주소 적용</button>
+      <button type="button" id="reset">자동 주소로 되돌리기</button>
+      <label class="chk"><input type="checkbox" id="with-edu"> 교육·참고자료 QR도 만들기</label>
+    </div>
+    <div id="base-note" class="notice"></div>
+  </section>
+
+  <section class="panel no-print" aria-labelledby="print-title">
+    <h2 id="print-title">인쇄</h2>
+    <div class="row">
+      <button type="button" class="primary" id="print-sel">선택한 QR 인쇄 (A4, 한 장에 9개)</button>
+      <button type="button" id="sel-all">모두 선택</button>
+      <button type="button" id="sel-none">모두 해제</button>
+    </div>
+    <p class="sub">각 QR 아래 ‘PNG 받기’로 이미지 파일을 받아 스티커·문서에 넣을 수 있습니다. 인쇄 후 휴대폰으로 한 번 찍어서 맞는 제품이 열리는지 확인하세요.</p>
+  </section>
+
+  <div id="out"></div>
+</div>
+
+<script src="vendor/qrcode-generator.js"></script>
+<script src="data/site-config.js"></script>
+<script src="data/msds-data.js"></script>
+<script>
+(function () {
+  var CONFIG = window.MSDS_CONFIG || {};
+  var DATA = window.MSDS_DATA || { items: [], edu: [] };
+  var DEPTS = ["주물부", "가공부"];
+  var STORE_KEY = "iremetal-msds-qr-base";
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function autoBase() {
+    if (CONFIG.siteUrl) return CONFIG.siteUrl;
+    return location.href.split("#")[0].split("?")[0].replace(/[^\/]*$/, "");
+  }
+  function normBase(u) {
+    u = (u || "").replace(/\s+/g, "");
+    u = u.split("#")[0].split("?")[0].replace(/index\.html$/, "").replace(/qr\.html$/, "");
+    if (u && u.charAt(u.length - 1) !== "/") u += "/";
+    return u;
+  }
+  function getSaved() { try { return localStorage.getItem(STORE_KEY) || ""; } catch (e) { return ""; } }
+  function setSaved(v) { try { if (v) localStorage.setItem(STORE_KEY, v); else localStorage.removeItem(STORE_KEY); } catch (e) {} }
+
+  var baseInput = document.getElementById("base");
+  var modeSel = document.getElementById("mode");
+  var withEdu = document.getElementById("with-edu");
+  var note = document.getElementById("base-note");
+  var out = document.getElementById("out");
+
+  var base = normBase(getSaved() || autoBase());
+  baseInput.value = base;
+  modeSel.value = CONFIG.qrLinkMode === "viewer" ? "viewer" : "card";
+
+  function showNote() {
+    var msg, cls;
+    if (/^file:/i.test(base)) { msg = "지금 주소가 PC 안의 파일(file://)입니다. 이 QR은 휴대폰에서 열리지 않습니다. GitHub Pages 주소를 적고 ‘주소 적용’을 누르거나 data/site-config.js의 siteUrl에 적어 두세요."; cls = "warn"; }
+    else if (/localhost|127\.0\.0\.1/i.test(base)) { msg = "지금 주소가 내 PC 시험용(localhost)입니다. 인쇄용 QR은 GitHub Pages 주소로 만드세요."; cls = "warn"; }
+    else if (!/^https:\/\//i.test(base)) { msg = "주소는 https:// 로 시작해야 휴대폰에서 바로 열립니다."; cls = "warn"; }
+    else { msg = "QR 기준 주소: " + base + (CONFIG.siteUrl ? " (site-config.js에 고정된 주소)" : getSaved() ? " (이 브라우저에 저장된 주소)" : " (지금 연 주소에서 자동 계산)"); cls = "ok"; }
+    note.className = "notice " + cls; note.textContent = msg;
+  }
+
+  function linkFor(id, kind) {
+    if (kind === "site") return base;
+    if (kind === "edu") return base + "#view-" + id;
+    return base + "#" + (modeSel.value === "viewer" ? "view-" : "") + id;
+  }
+
+  function drawQR(canvas, text) {
+    var q = qrcode(0, "M");
+    q.addData(text);
+    q.make();
+    var n = q.getModuleCount(), quiet = 4, scale = 8;
+    var size = (n + quiet * 2) * scale;
+    canvas.width = size; canvas.height = size;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#000000";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      if (q.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+    }
+  }
+
+  function labeledPNG(qrCanvas, title, sub, url) {
+    var pad = 24, w = Math.max(qrCanvas.width, 520) + pad * 2;
+    var h = qrCanvas.height + pad * 2 + 110;
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var x = c.getContext("2d");
+    x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, w, h);
+    x.drawImage(qrCanvas, (w - qrCanvas.width) / 2, pad);
+    x.fillStyle = "#17202A"; x.textAlign = "center";
+    x.font = "bold 30px 'IBM Plex Sans KR','Malgun Gothic',sans-serif";
+    x.fillText(title, w / 2, qrCanvas.height + pad + 44, w - pad * 2);
+    x.fillStyle = "#55606C";
+    x.font = "20px 'IBM Plex Sans KR','Malgun Gothic',sans-serif";
+    x.fillText(sub, w / 2, qrCanvas.height + pad + 76, w - pad * 2);
+    x.font = "15px 'IBM Plex Mono',monospace";
+    x.fillText(url, w / 2, qrCanvas.height + pad + 102, w - pad * 2);
+    return c.toDataURL("image/png");
+  }
+
+  var entries = [];
+  function build() {
+    entries = [{ kind: "site", id: "site", name: "MSDS 이레금속 (전체 목록)", sub: "사이트 첫 화면" }];
+    DEPTS.forEach(function (dp) {
+      DATA.items.filter(function (it) { return it.dept === dp; })
+        .sort(function (a, b) { return a.name.localeCompare(b.name, "ko"); })
+        .forEach(function (it) { entries.push({ kind: "item", id: it.id, name: it.name, sub: dp + " · " + it.company }); });
+    });
+    DATA.items.filter(function (it) { return DEPTS.indexOf(it.dept) === -1; })
+      .forEach(function (it) { entries.push({ kind: "item", id: it.id, name: it.name, sub: it.dept || "" }); });
+    if (withEdu.checked) (DATA.edu || []).forEach(function (e) { entries.push({ kind: "edu", id: e.id, name: e.name, sub: e.revisedText || "교육자료" }); });
+
+    var html = '<div class="grid">';
+    entries.forEach(function (e, i) {
+      var url = linkFor(e.id, e.kind);
+      html += '<article class="qr" id="qr-' + i + '">' +
+        '<div class="qr-top"><div><p class="qr-name">' + esc(e.name) + '</p><div class="qr-dept">' + esc(e.sub) + (e.kind === "item" ? ' · ID: ' + esc(e.id) : '') + '</div></div>' +
+        '<input type="checkbox" class="sel" data-i="' + i + '" checked aria-label="인쇄 선택"></div>' +
+        '<canvas data-i="' + i + '" role="img" aria-label="' + esc(e.name) + ' QR코드"></canvas>' +
+        '<div class="qr-url">' + esc(url) + '</div>' +
+        '<div class="qr-actions"><button type="button" class="png" data-i="' + i + '">PNG 받기</button>' +
+        '<button type="button" class="one" data-i="' + i + '">이 QR만 인쇄</button>' +
+        '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">열어보기</a></div>' +
+        '</article>';
+    });
+    html += "</div>";
+    out.innerHTML = html;
+    var cs = out.querySelectorAll("canvas");
+    for (var k = 0; k < cs.length; k++) { var i = +cs[k].getAttribute("data-i"); drawQR(cs[k], linkFor(entries[i].id, entries[i].kind)); }
+  }
+
+  out.addEventListener("click", function (ev) {
+    var t = ev.target; var i = t.getAttribute && t.getAttribute("data-i");
+    if (i === null || i === undefined) return;
+    var e = entries[+i], card = document.getElementById("qr-" + i);
+    if (t.classList.contains("png")) {
+      var a = document.createElement("a");
+      a.href = labeledPNG(card.querySelector("canvas"), e.name, e.sub, linkFor(e.id, e.kind));
+      a.download = "QR_" + (e.kind === "site" ? "MSDS이레금속" : e.id) + ".png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    } else if (t.classList.contains("one")) {
+      card.classList.add("print-this"); document.body.classList.add("print-one");
+      window.print();
+      setTimeout(function () { card.classList.remove("print-this"); document.body.classList.remove("print-one"); }, 500);
+    }
+  });
+  out.addEventListener("change", function (ev) {
+    var t = ev.target; if (!t.classList.contains("sel")) return;
+    document.getElementById("qr-" + t.getAttribute("data-i")).classList.toggle("off", !t.checked);
+  });
+  function selAll(v) { var s = out.querySelectorAll(".sel"); for (var i = 0; i < s.length; i++) { s[i].checked = v; document.getElementById("qr-" + s[i].getAttribute("data-i")).classList.toggle("off", !v); } }
+  document.getElementById("sel-all").addEventListener("click", function () { selAll(true); });
+  document.getElementById("sel-none").addEventListener("click", function () { selAll(false); });
+  document.getElementById("print-sel").addEventListener("click", function () { document.body.classList.remove("print-one"); window.print(); });
+  document.getElementById("apply").addEventListener("click", function () { base = normBase(baseInput.value); baseInput.value = base; setSaved(CONFIG.siteUrl ? "" : base); showNote(); build(); });
+  document.getElementById("reset").addEventListener("click", function () { setSaved(""); base = normBase(autoBase()); baseInput.value = base; showNote(); build(); });
+  modeSel.addEventListener("change", build);
+  withEdu.addEventListener("change", build);
+
+  if (CONFIG.siteUrl) { baseInput.readOnly = true; baseInput.title = "data/site-config.js에 고정된 주소입니다."; }
+  showNote();
+  build();
+})();
+</script>
+</body>
+</html>

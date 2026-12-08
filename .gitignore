@@ -1,0 +1,14 @@
+# 백업 파일은 저장소에 올리지 않음 (GitHub 밖에 따로 보관)
+backups/
+# 비밀 정보·로컬 설정 (이 프로젝트는 필요 없지만 실수 방지)
+.env
+.env.*
+!.env.example
+private/
+*.local.*
+# 개발 도구
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
